@@ -16,6 +16,20 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "2026.12.10",
+    date: "2026-12-10",
+    title: "Added With Silex (x402 v2 and MPP on Nano)",
+    summary:
+      "Added With Silex as the fifteenth indexed entry, covering non-custodial x402 v2 and MPP settlement on Layer-1 Nano (XNO) with remote and stdio MCP servers.",
+    changes: [
+      {
+        type: "added",
+        text: "With Silex: non-custodial x402 v2 and MPP payment platform and MCP server settling directly on Layer-1 Nano (XNO).",
+        solution_id: "with-silex",
+      },
+    ],
+  },
+  {
     version: "2026.10.15",
     date: "2026-10-15",
     title: "Nine new entries, sourced corrections, and agent tools",
