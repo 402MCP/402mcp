@@ -25,10 +25,10 @@ export const SITE_NAME = "402MCP.org";
  * Date the registry dataset last changed, as YYYY-MM-DD. Drives every sitemap
  * `lastmod` and `dateModified`. Bump it when the data changes, not on deploy.
  */
-export const REGISTRY_UPDATED = "2026-10-15";
+export const REGISTRY_UPDATED = "2026-12-10";
 
 /** Calendar version of the dataset, for consumers that mirror the registry. */
-export const DATASET_VERSION = "2026.10.15";
+export const DATASET_VERSION = "2026.12.10";
 
 /**
  * IndexNow key. Public by design — the protocol verifies ownership by serving
@@ -1129,6 +1129,98 @@ lnget --max-cost 5000 https://api.example.com/expensive-endpoint`,
       { title: "@coinbase/payments-mcp (npm)", url: "https://www.npmjs.com/package/@coinbase/payments-mcp" },
     ],
     last_verified: "2026-10-15",
+  },
+  {
+    id: "with-silex",
+    name: "With Silex",
+    tagline: "Non-custodial x402 and MPP payments on feeless Nano (XNO) with remote and stdio MCP servers",
+    protocol: "x402 v2 / MPP on Nano (XNO)",
+    schemes: ["x402", "MPP"],
+    roles: ["pay", "charge"],
+    kind: "platform",
+    maturity: "production",
+    maturity_note:
+      "Live in mainnet production on nano:mainnet; @withsilex/x402-mcp is at 1.8.23 on npm and the with-silex-paywall WordPress plugin is at 1.2.10 on WordPress.org.",
+    custody_type: "Self-custodial (direct L1 Nano settlement; zero server wallet keys)",
+    self_custodial: true,
+    node_management_required: false,
+    mcp_native: true,
+    mcp_command: "npx -y @withsilex/x402-mcp",
+    serve_command: "npx -y @withsilex/x402-mcp",
+    index_summary:
+      "Non-custodial HTTP 402 (x402 v2 and MPP) payment platform and MCP server settling directly on Layer-1 Nano (XNO) in ~350ms with zero network fees.",
+    docs_url: "https://withsilex.com/docs",
+    website_url: "https://withsilex.com/",
+    license: "MIT",
+    assets: ["XNO"],
+    chains: ["nano"],
+    packages: [{ registry: "npm", name: "@withsilex/x402-mcp" }],
+    key_advantages: [
+      'Speaks both x402 v2 (PAYMENT-REQUIRED / PAYMENT-SIGNATURE on nano:mainnet, scheme "exact") and MPP (WWW-Authenticate: Payment, method="nano", intent="charge")',
+      "Direct Layer-1 Nano settlement in ~350ms with $0.00 network fee, supporting atomic unlocks down to $0.0003 (0.001 XNO) without batching or deposit lockups",
+      "Non-custodial (FinCEN FIN-2019-G001): server generates and holds zero user keys; payouts settle directly to seller wallets (99% seller keep, 1% protocol toll, 0% buyer surcharge)",
+      "Ships both a remote Streamable HTTP MCP server (https://withsilex.com/mcp, 24 direct tools plus 2-tool Code Mode) and a local stdio signing MCP server (@withsilex/x402-mcp)",
+      "Includes a WordPress.org plugin (with-silex-paywall v1.2.10) for server-withheld HTTP 402 gating, plus $0.00 discovery and PoW trial routes",
+    ],
+    disadvantages: [
+      "HTTP 402 settles exclusively in XNO on Nano mainnet — buyers holding EVM or Solana USDC must bridge via a 1-hop non-custodial swap rather than settling USDC directly",
+      "XNO is a volatile asset rather than a USD stablecoin (signed quotes lock the USD/XNO conversion for 15 minutes)",
+      "Fiat card checkout relies on Stripe Connect for $0.50+ human browser unlocks rather than native HTTP 402 card charging",
+      "Charges a 1% protocol toll on creator payouts (99% net to seller), whereas some open-source x402 facilitators charge 0% within free tiers",
+      "Smaller third-party x402 client SDK ecosystem for Nano compared to EVM and Solana",
+    ],
+    best_for:
+      "Agents and publishers that want sub-cent atomic HTTP 402 (x402 v2 and MPP) settlement with zero L1 gas fees, self-custody, and first-party MCP tooling, and can fund or bridge into Nano (XNO).",
+    criteria: {
+      custody_sovereignty: 9,
+      operational_friction: 8,
+      agent_native_support: 9.5,
+      payment_rails_assets: 7,
+      settlement_speed_fees: 9.5,
+      developer_dx: 8,
+    },
+    scoring_rationale:
+      "Custody 9: non-custodial direct L1 Nano settlement with zero server-held keys; optional Stripe Connect applies only to $0.50+ browser card checkout. Friction 8: no Nano node or channels to run and facilitator handles PoW, but buyers need a funded XNO wallet or a 1-hop USDC swap. Agent 9.5: first-party remote Streamable HTTP MCP server (24 tools plus Code Mode) and local stdio signer. Rails 7: HTTP 402 settles strictly in XNO on Nano mainnet. Settlement 9.5: ~350ms L1 finality and $0.00 network fee down to $0.0003, with a 1% creator protocol toll. DX 8: active npm and WordPress releases, OpenAPI 3.1 and starter test routes, offset by a smaller third-party Nano x402 SDK ecosystem.",
+    code_samples: [
+      {
+        label: "Remote Streamable HTTP MCP configuration",
+        language: "json",
+        code: `{
+  "mcpServers": {
+    "withsilex-edge-mcp": {
+      "serverUrl": "https://withsilex.com/mcp"
+    }
+  }
+}`,
+      },
+      {
+        label: "Run the local non-custodial stdio signer (MCP)",
+        language: "bash",
+        code: "npx -y @withsilex/x402-mcp",
+      },
+      {
+        label: "Inspect live x402 v2 and MPP challenge headers ($0.0003 starter route)",
+        language: "bash",
+        code: "curl -i https://withsilex.com/api/x402/starter/ping",
+      },
+      {
+        label: "Polyglot challenge response (x402 v2 + MPP on nano:mainnet)",
+        language: "http",
+        code: `HTTP/1.1 402 Payment Required
+WWW-Authenticate: Payment id="mpp1_...", realm="withsilex.com", method="nano", intent="charge", request="<base64url-json>"
+PAYMENT-REQUIRED: <base64-json { "x402Version": 2, "accepts": [{ "scheme": "exact", "network": "nano:mainnet", "amount": "1000000000000000000000000000", "asset": "XNO", "payTo": "nano_..." }] }>`,
+      },
+    ],
+    summary:
+      'With Silex is a non-custodial HTTP 402 payment platform and MCP server stack that settles directly on Layer-1 Nano (XNO) in roughly 350ms with zero network fees. Paid routes emit polyglot challenges supporting both x402 v2 (PAYMENT-REQUIRED / PAYMENT-SIGNATURE with scheme "exact" on nano:mainnet) and MPP (WWW-Authenticate: Payment with method="nano" and intent="charge"), down to a $0.0003 (0.001 XNO) verification floor. Its server architecture generates and stores no user keys (FinCEN FIN-2019-G001): sellers receive 99% net directly to their own Nano wallet (1% protocol toll, 0% buyer surcharge), and buyers sign locally via the MIT-licensed @withsilex/x402-mcp stdio server (v1.8.23) or connect directly to the 24-tool Streamable HTTP MCP server at https://withsilex.com/mcp. Publishers can also gate content via the with-silex-paywall WordPress.org plugin (v1.2.10). The main trade-off is asset coverage: HTTP 402 settlement requires XNO (or a 1-hop non-custodial swap from Base/Solana USDC) rather than native EVM USDC, while fiat card payments use Stripe Connect for $0.50+ browser checkouts outside the 402 rail.',
+    sources: [
+      { title: "With Silex x402 discovery manifest", url: "https://withsilex.com/.well-known/x402" },
+      { title: "WithSilex/x402-mcp (GitHub)", url: "https://github.com/WithSilex/x402-mcp" },
+      { title: "@withsilex/x402-mcp (npm)", url: "https://www.npmjs.com/package/@withsilex/x402-mcp" },
+      { title: "With Silex Paywall (WordPress.org)", url: "https://wordpress.org/plugins/with-silex-paywall/" },
+      { title: "With Silex HTTP 402 Benchmark", url: "https://withsilex.com/http-402-benchmark" },
+    ],
+    last_verified: "2026-12-10",
   },
 ];
 
