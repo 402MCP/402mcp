@@ -25,10 +25,10 @@ export const SITE_NAME = "402MCP.org";
  * Date the registry dataset last changed, as YYYY-MM-DD. Drives every sitemap
  * `lastmod` and `dateModified`. Bump it when the data changes, not on deploy.
  */
-export const REGISTRY_UPDATED = "2026-10-15";
+export const REGISTRY_UPDATED = "2026-12-22";
 
 /** Calendar version of the dataset, for consumers that mirror the registry. */
-export const DATASET_VERSION = "2026.10.15";
+export const DATASET_VERSION = "2026.12.22";
 
 /**
  * IndexNow key. Public by design — the protocol verifies ownership by serving
@@ -1129,6 +1129,99 @@ lnget --max-cost 5000 https://api.example.com/expensive-endpoint`,
       { title: "@coinbase/payments-mcp (npm)", url: "https://www.npmjs.com/package/@coinbase/payments-mcp" },
     ],
     last_verified: "2026-10-15",
+  },
+  {
+    id: "swap-ripper",
+    name: "Swap Ripper",
+    tagline:
+      "Zero-key remote MCP server for cross-chain AI agent payments and x402 wallet refueling across 25+ chains",
+    protocol: "x402 (cross-chain any coin across 25+ chains)",
+    schemes: ["x402"],
+    roles: ["pay", "charge"],
+    kind: "mcp-server",
+    maturity: "production",
+    maturity_note:
+      "Live at https://swapripper.com/mcp (v3.8.1); includes a free test: true mode for end-to-end flows without real funds and a 1,000 USD per-payment cap while new.",
+    custody_type:
+      "Non-custodial (one-time deposit addresses via NEAR Intents and Relay; automatic refunds to refund_address)",
+    self_custodial: true,
+    node_management_required: false,
+    mcp_native: true,
+    mcp_command:
+      "claude mcp add --transport http swap-ripper https://swapripper.com/mcp",
+    serve_command: null,
+    index_summary:
+      "Zero-key remote MCP server (https://swapripper.com/mcp) for cross-chain AI agent payments, x402 wallet refueling (fund_x402), no-code API paywalls, and /limits spending caps across 25+ chains (0.2% fee, free test: true mode).",
+    docs_url: "https://swapripper.com/llms.txt",
+    website_url: "https://swapripper.com/",
+    license: "AGPL-3.0",
+    assets: ["USDC", "USDT", "ETH", "SOL", "BTC", "NEAR"],
+    chains: [
+      "base",
+      "solana",
+      "ethereum",
+      "arbitrum",
+      "polygon",
+      "optimism",
+      "bnb",
+      "bitcoin",
+      "near",
+      "tron",
+      "ton",
+      "sui",
+      "evm",
+    ],
+    packages: [],
+    key_advantages: [
+      "Zero-key Streamable HTTP MCP server (https://swapripper.com/mcp): 10 core tools by default or 26 on /mcp/full, with no API key or sign-up",
+      "Cross-chain x402 refueling (fund_x402) and exact invoice settlement (pay, pay_exact) from any supported token across 25+ chains",
+      "Live dual-route quoting across NEAR Intents and Relay for the better rate, non-custodial one-time deposit addresses, 0.2% fee, and automatic network refunds",
+      "Owner-enforced spending policies (/limits) with per-payment and daily caps, recipient allowlists, one-tap wallet_link approvals, offline ML-DSA-44 receipts, and free test: true mode",
+      "No-code API paywall gateway (/sell) lets API owners charge agents across 25+ chains without running facilitator infrastructure",
+    ],
+    disadvantages: [
+      "Routes swaps cross-chain through NEAR Intents and Relay rather than native single-chain EIP-3009 settlement; charges a 0.2% service fee",
+      "Currently capped at 1,000 USD per payment while the service is new",
+      "Remote Streamable HTTP server rather than an embedded local stdio signer (owners fund deposits or approve via wallet_link when agents lack keys)",
+    ],
+    best_for:
+      "Agents holding funds on Solana, Bitcoin, Ethereum, NEAR, or other chains that need to refuel x402 wallets (fund_x402) or settle HTTP 402 and crypto bills cross-chain without API keys or custodial wallets.",
+    criteria: {
+      custody_sovereignty: 9,
+      operational_friction: 9.5,
+      agent_native_support: 9.5,
+      payment_rails_assets: 9,
+      settlement_speed_fees: 8,
+      developer_dx: 8.5,
+    },
+    scoring_rationale:
+      "Custody 9: non-custodial one-time deposit addresses with automatic refunds and zero server-held keys. Friction 9.5: remote Streamable HTTP MCP with no API key, no sign-up, and free test: true mode. Agent 9.5: MCP-native with dedicated fund_x402, pay, /limits policy URLs, OpenAPI, and llms.txt. Rails 9: 25+ chains and major tokens (no fiat card rail). Settlement 8: cross-chain settlement via NEAR Intents and Relay with a 0.2% service fee. DX 8.5: AGPL-3.0 repo, free test: true flow, REST endpoints, and offline ML-DSA-44 receipt verification.",
+    code_samples: [
+      {
+        label: "Connect via Claude Code (Streamable HTTP MCP)",
+        language: "bash",
+        code: "claude mcp add --transport http swap-ripper https://swapripper.com/mcp",
+      },
+      {
+        label: "Remote Streamable HTTP MCP configuration",
+        language: "json",
+        code: '{\n  "mcpServers": {\n    "swap-ripper": {\n      "url": "https://swapripper.com/mcp"\n    }\n  }\n}',
+      },
+      {
+        label: "Decode and refuel an x402 challenge from Solana (REST)",
+        language: "bash",
+        code: "curl -X POST https://swapripper.com/api/x402 -H 'Content-Type: application/json' -d '{\"payment_required\":\"YOUR_402_PAYLOAD\",\"pay_with_token\":\"USDC\",\"pay_with_chain\":\"solana\",\"wallet\":\"0xYourBaseWallet\",\"refund_address\":\"YourSolanaAddress\"}'",
+      },
+    ],
+    summary:
+      "Swap Ripper is a non-custodial, zero-key remote MCP server (https://swapripper.com/mcp) and REST API for cross-chain AI agent payments across 25+ blockchains. Its fund_x402 tool decodes x402 v1/v2 challenges (JSON bodies or base64 PAYMENT-REQUIRED headers) and tops up the agent's target wallet (such as USDC on Base) from any supported asset (SOL, ETH, BTC, NEAR, USDC on Solana, etc.), while pay and pay_exact settle exact invoices and refuel_gas handles native gas. Every payment is quoted live across NEAR Intents and Relay for the better rate with a 0.2% fee, settles through one-time deposit addresses with automatic network refunds, and supports /limits owner spending policies, /sell no-code API paywalls, one-tap wallet_link approvals, ML-DSA-44 signed receipts, and a free test: true sandbox mode.",
+    sources: [
+      { title: "Swap Ripper Website", url: "https://swapripper.com/" },
+      { title: "Swap Ripper llms.txt", url: "https://swapripper.com/llms.txt" },
+      { title: "swapripper/swap-ripper (GitHub)", url: "https://github.com/swapripper/swap-ripper" },
+      { title: "Swap Ripper OpenAPI Spec", url: "https://swapripper.com/openapi.json" },
+    ],
+    last_verified: "2026-12-22",
   },
 ];
 
