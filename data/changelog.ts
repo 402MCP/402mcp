@@ -16,6 +16,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "2026.12.22",
+    date: "2026-12-22",
+    title: "Add Swap Ripper",
+    summary:
+      "Added Swap Ripper, a zero-key Streamable HTTP MCP server for cross-chain AI agent payments and x402 wallet refueling across 25+ chains.",
+    changes: [
+      { type: "added", text: "Swap Ripper (cross-chain x402 refueling and zero-key remote MCP server).", solution_id: "swap-ripper" },
+    ],
+  },
+  {
     version: "2026.10.15",
     date: "2026-10-15",
     title: "Nine new entries, sourced corrections, and agent tools",
